@@ -2,7 +2,7 @@
     kind: Application
     metadata:
       # Tên của app con
-      name: guestbook-app
+      name: argocd-demo-app
       # QUAN TRỌNG: Namespace nơi application resource con này sẽ được TẠO RA
       # Chúng ta muốn ArgoCD quản lý nó, nên ta tạo nó trong namespace 'argocd'
       namespace: argocd 
