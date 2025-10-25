@@ -1,0 +1,30 @@
+    apiVersion: argoproj.io/v1alpha1
+    kind: Application
+    metadata:
+      # Tên của app con
+      name: guestbook-app
+      # QUAN TRỌNG: Namespace nơi application resource con này sẽ được TẠO RA
+      # Chúng ta muốn ArgoCD quản lý nó, nên ta tạo nó trong namespace 'argocd'
+      namespace: argocd 
+    spec:
+      project: default
+    
+      # --- Đây là thông tin của app "guestbook" THẬT ---
+      source:
+        repoURL: https://github.com/argoproj/argocd-example-apps.git
+        targetRevision: HEAD
+        path: guestbook
+    
+      # --- Nơi app "guestbook" THẬT sẽ được deploy ---
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: guestbook # Deploy vào namespace 'guestbook'
+    
+      # Tự động tạo namespace 'guestbook' nếu chưa có
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true
+    
